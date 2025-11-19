@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}High-Value Domains - Domain Name Sniper{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>🔥 High-Value Opportunities</h1>
+        <p class="lead">Domains with score ≥ 70 - Strong opportunities worth investigating</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        {% if domains %}
+            <div class="alert alert-success">
+                <strong>{{ domains|length }}</strong> high-value domains found!
+            </div>
+
+            {% for domain in domains %}
+            <div class="card domain-card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">
+                                <a href="/domain/{{ domain.domain_name }}" class="text-decoration-none">
+                                    {{ domain.domain_name }}
+                                </a>
+                                <span class="{{ domain.get_score_category() | category_badge }} ms-2">
+                                    {{ domain.get_score_category() }}
+                                </span>
+                            </h5>
+                            <p class="card-text text-muted mb-2">
+                                {% if domain.expiry_date %}
+                                    ⏰ Expires: {{ domain.expiry_date }}
+                                {% endif %}
+                            </p>
+                            <p class="card-text">
+                                <span class="badge bg-light text-dark">{{ domain.length }} chars</span>
+                                {% if domain.keywords %}
+                                    <span class="badge bg-info text-white">{{ domain.keywords }}</span>
+                                {% endif %}
+                                {% if domain.has_trademark %}
+                                    <span class="badge bg-danger">⚠️ Trademark</span>
+                                {% else %}
+                                    <span class="badge bg-success">✓ Clear</span>
+                                {% endif %}
+                                {% if domain.previous_traffic > 1000 %}
+                                    <span class="badge bg-primary">📊 {{ "{:,}".format(domain.previous_traffic) }}/mo</span>
+                                {% endif %}
+                                {% if domain.brandability_score >= 70 %}
+                                    <span class="badge bg-warning text-dark">⭐ Brandable</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="mb-2">
+                                <span class="h2 {{ domain.score | score_color }}">{{ domain.score }}</span>
+                                <span class="text-muted">/100</span>
+                            </div>
+                            <div class="text-primary fw-bold">
+                                ${{ "{:,}".format(domain.estimated_value_min) }} - ${{ "{:,}".format(domain.estimated_value_max) }}
+                            </div>
+                            <div class="mt-2">
+                                <a href="/domain/{{ domain.domain_name }}" class="btn btn-sm btn-primary">
+                                    View Details →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <h4>No high-value domains yet</h4>
+                <p>Run the scanner to find valuable domain opportunities!</p>
+                <code>python main.py scan</code>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

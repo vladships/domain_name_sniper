@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Domain Opportunities - Domain Name Sniper{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="mb-3">Domain Opportunities</h1>
+    </div>
+</div>
+
+<!-- Statistics Dashboard -->
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card stat-card bg-light">
+            <div class="stat-number text-primary">{{ stats.total }}</div>
+            <div class="text-muted">Total Domains</div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card bg-success text-white">
+            <div class="stat-number">{{ stats.buy_immediately }}</div>
+            <div>Buy Now</div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card bg-primary text-white">
+            <div class="stat-number">{{ stats.strong_opportunity }}</div>
+            <div>Strong</div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card bg-warning">
+            <div class="stat-number">{{ stats.maybe }}</div>
+            <div>Maybe</div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card bg-secondary text-white">
+            <div class="stat-number">{{ stats.pass }}</div>
+            <div>Pass</div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card bg-info text-white">
+            <div class="stat-number">{{ stats.avg_score }}</div>
+            <div>Avg Score</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Minimum Score</label>
+                        <input type="number" class="form-control" name="min_score"
+                               value="{{ request.args.get('min_score', '') }}"
+                               placeholder="e.g., 70">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status">
+                            <option value="">All</option>
+                            <option value="new" {% if request.args.get('status') == 'new' %}selected{% endif %}>New</option>
+                            <option value="registered" {% if request.args.get('status') == 'registered' %}selected{% endif %}>Registered</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary me-2">Filter</button>
+                        <a href="/" class="btn btn-secondary">Reset</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Domain List -->
+<div class="row">
+    <div class="col-md-12">
+        {% if domains %}
+            {% for domain in domains %}
+            <div class="card domain-card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">
+                                <a href="/domain/{{ domain.domain_name }}" class="text-decoration-none">
+                                    {{ domain.domain_name }}
+                                </a>
+                                <span class="{{ domain.get_score_category() | category_badge }} ms-2">
+                                    {{ domain.get_score_category() }}
+                                </span>
+                            </h5>
+                            <p class="card-text text-muted mb-2">
+                                {% if domain.expiry_date %}
+                                    Expires: {{ domain.expiry_date }}
+                                {% endif %}
+                            </p>
+                            <p class="card-text">
+                                <span class="badge bg-light text-dark">Length: {{ domain.length }}</span>
+                                {% if domain.keywords %}
+                                    <span class="badge bg-info text-white">Keywords: {{ domain.keywords }}</span>
+                                {% endif %}
+                                {% if domain.has_trademark %}
+                                    <span class="badge bg-danger">⚠️ Trademark Issue</span>
+                                {% else %}
+                                    <span class="badge bg-success">✓ Clear</span>
+                                {% endif %}
+                                {% if domain.previous_traffic > 1000 %}
+                                    <span class="badge bg-primary">Traffic: {{ "{:,}".format(domain.previous_traffic) }}/mo</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="mb-2">
+                                <span class="h2 {{ domain.score | score_color }}">{{ domain.score }}</span>
+                                <span class="text-muted">/100</span>
+                            </div>
+                            <div class="text-muted">
+                                Value: ${{ "{:,}".format(domain.estimated_value_min) }} - ${{ "{:,}".format(domain.estimated_value_max) }}
+                            </div>
+                            <div class="mt-2">
+                                <a href="/domain/{{ domain.domain_name }}" class="btn btn-sm btn-outline-primary">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Pagination -->
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page > 1 %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page - 1 }}{% if request.args.get('min_score') %}&min_score={{ request.args.get('min_score') }}{% endif %}">Previous</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ page }}</span>
+                    </li>
+                    {% if domains|length == per_page %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page + 1 }}{% if request.args.get('min_score') %}&min_score={{ request.args.get('min_score') }}{% endif %}">Next</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% else %}
+            <div class="alert alert-info">
+                <h4>No domains found</h4>
+                <p>Run the scanner to find domain opportunities!</p>
+                <code>python main.py scan</code>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ domain.domain_name }} - Domain Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active">{{ domain.domain_name }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>{{ domain.domain_name }}</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <span class="{{ domain.get_score_category() | category_badge }} fs-5">
+            {{ domain.get_score_category() }}
+        </span>
+    </div>
+</div>
+
+<!-- Score Card -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Overall Score</h5>
+                <div class="display-1 {{ domain.score | score_color }}">{{ domain.score }}</div>
+                <p class="text-muted">out of 100</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Estimated Value</h5>
+                <div class="h2 text-primary">
+                    ${{ "{:,}".format(domain.estimated_value_min) }}
+                </div>
+                <div class="text-muted">to</div>
+                <div class="h2 text-primary">
+                    ${{ "{:,}".format(domain.estimated_value_max) }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Expiry Date</h5>
+                <div class="h2">
+                    {% if domain.expiry_date %}
+                        {{ domain.expiry_date }}
+                    {% else %}
+                        <span class="text-muted">Unknown</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Details -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Domain Characteristics</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>Length</th>
+                        <td>{{ domain.length }} characters</td>
+                    </tr>
+                    <tr>
+                        <th>Keywords</th>
+                        <td>
+                            {% if domain.keywords %}
+                                {{ domain.keywords }}
+                            {% else %}
+                                None detected
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Brandability Score</th>
+                        <td>{{ domain.brandability_score }}/100</td>
+                    </tr>
+                    <tr>
+                        <th>Extension</th>
+                        <td>.{{ domain.domain_name.split('.')[-1] }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Traffic & Authority</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>Previous Traffic</th>
+                        <td>
+                            {% if domain.previous_traffic > 0 %}
+                                {{ "{:,}".format(domain.previous_traffic) }} visits/month
+                            {% else %}
+                                No data
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Backlinks</th>
+                        <td>
+                            {% if domain.backlinks > 0 %}
+                                ~{{ domain.backlinks }}
+                            {% else %}
+                                No data
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Trademark Status</th>
+                        <td>
+                            {% if domain.has_trademark %}
+                                <span class="badge bg-danger">⚠️ Potential Conflict</span>
+                                <br><small class="text-muted">{{ domain.trademark_details }}</small>
+                            {% else %}
+                                <span class="badge bg-success">✓ Clear</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            <span class="badge bg-info">{{ domain.status }}</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Details -->
+{% if domain.analysis_details %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Detailed Analysis</h5>
+            </div>
+            <div class="card-body">
+                <pre class="bg-light p-3 rounded">{{ domain.analysis_details }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Actions -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5>Next Steps</h5>
+                <p>Interested in this domain? Here's what you can do:</p>
+                <ul>
+                    <li>Check availability on <a href="https://www.namecheap.com/domains/registration/results/?domain={{ domain.domain_name }}" target="_blank">Namecheap</a></li>
+                    <li>View history on <a href="https://web.archive.org/web/*/{{ domain.domain_name }}" target="_blank">Wayback Machine</a></li>
+                    <li>Search for similar domains on <a href="https://www.expireddomains.net/deleted-domains/" target="_blank">ExpiredDomains.net</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

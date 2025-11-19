@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}About - Domain Name Sniper{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h1 class="mb-4">About Domain Name Sniper</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>What is Domain Name Sniper?</h4>
+                <p>
+                    Domain Name Sniper is an automated tool that monitors expiring domains and evaluates
+                    their potential value based on multiple factors including length, keywords, brandability,
+                    traffic history, and more.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>How We Score Domains</h4>
+                <p>Our scoring algorithm evaluates domains on multiple criteria:</p>
+                <ul>
+                    <li><strong>Length (20%)</strong> - Shorter domains are more valuable</li>
+                    <li><strong>Keywords (25%)</strong> - Premium keywords increase SEO value</li>
+                    <li><strong>Brandability (20%)</strong> - Easy to remember and pronounce</li>
+                    <li><strong>Traffic (15%)</strong> - Historical traffic from Wayback Machine</li>
+                    <li><strong>Backlinks (10%)</strong> - Number of inbound links</li>
+                    <li><strong>Extension (10%)</strong> - .com is most valuable</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>Score Categories</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Score</th>
+                            <th>Category</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-success">
+                            <td>100</td>
+                            <td><span class="badge bg-success">Buy immediately</span></td>
+                            <td>Exceptional opportunity - act fast!</td>
+                        </tr>
+                        <tr class="table-primary">
+                            <td>70-99</td>
+                            <td><span class="badge bg-primary">Strong opportunity</span></td>
+                            <td>Very good domain worth investigating</td>
+                        </tr>
+                        <tr class="table-warning">
+                            <td>50-69</td>
+                            <td><span class="badge bg-warning text-dark">Maybe</span></td>
+                            <td>Decent domain with some potential</td>
+                        </tr>
+                        <tr class="table-secondary">
+                            <td>&lt;50</td>
+                            <td><span class="badge bg-secondary">Pass</span></td>
+                            <td>Not worth the investment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>Features</h4>
+                <ul>
+                    <li>🔍 Automated scanning of expiring domains</li>
+                    <li>⚖️ USPTO trademark conflict checking</li>
+                    <li>💰 Value estimation based on market data</li>
+                    <li>📊 Historical traffic analysis via Wayback Machine</li>
+                    <li>🎯 Brandability scoring</li>
+                    <li>📧 Email and SMS alerts for high-value finds</li>
+                    <li>🤖 Optional auto-registration via Namecheap API</li>
+                    <li>🌐 Web dashboard to browse opportunities</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>Getting Started</h4>
+                <p>To start finding domain opportunities:</p>
+                <ol>
+                    <li>Configure your settings in <code>.env</code> file</li>
+                    <li>Run the scanner: <code>python main.py scan</code></li>
+                    <li>View results in the web dashboard or get alerts via email/SMS</li>
+                    <li>Review high-value domains and act on opportunities</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5>Disclaimer</h5>
+                <p class="mb-0 text-muted">
+                    <small>
+                        Domain valuation is an estimate based on various factors and algorithms.
+                        Actual market value may vary. Always do your own research before purchasing
+                        domains. Trademark checking is for informational purposes only and does not
+                        constitute legal advice. Consult with a trademark attorney for legal guidance.
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
